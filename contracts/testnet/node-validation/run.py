@@ -80,6 +80,8 @@ def main():
     public=PARENT/'public'
     before={name:digest(public/name) for name in ['manifest.template.json','rpc-snapshot.json','local-node-validation.plan.json']}
     from readiness import NFT as NFT_WASM, MARKET as MARKET_WASM, exports, NFT_EXPORTS, MARKET_EXPORTS
+import utils.transport
+import utils.session
     for role,path,expected in [('nft',NFT_WASM,NFT_EXPORTS),('marketplace',MARKET_WASM,MARKET_EXPORTS)]:
         require(digest(path)==HASHES[role] and exports(path.read_bytes())==expected,'approved ordinary artifact mismatch')
     with tempfile.TemporaryDirectory(prefix='nft-validation-input-') as temp:
